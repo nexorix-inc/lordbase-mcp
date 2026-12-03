@@ -1,12 +1,19 @@
 {
   "inputs": [
-    {"type": "promptString", "id": "lordbase-token", "description": "LordBase developer token", "password": true}
+    {
+      "type": "promptString",
+      "id": "lordbase-token",
+      "description": "LordBase developer token",
+      "password": true
+    }
   ],
   "servers": {
     "lordbase": {
       "type": "http",
       "url": "https://api.lordbase.com/e/v1/mcp/",
-      "headers": {"Authorization": "Bearer ${input:lordbase-token}"}
+      "headers": {
+        "Authorization": "Bearer ${input:lordbase-token}"
+      }
     }
   }
 }

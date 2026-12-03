@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lordbase": {
+      "url": "https://api.lordbase.com/e/v1/mcp/",
+      "headers": {
+        "Authorization": "Bearer YOUR_DEVELOPER_TOKEN"
+      }
+    }
+  }
+}
