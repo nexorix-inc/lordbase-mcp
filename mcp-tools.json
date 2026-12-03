@@ -1,0 +1,1247 @@
+{
+  "name": "LordBase",
+  "publisher": "Nexorix",
+  "updated": "2026-12-02",
+  "server_url": "https://api.lordbase.com/e/v1/mcp/",
+  "transport": "streamable-http",
+  "authentication": "LordBase OAuth or scoped developer token",
+  "documentation": "https://lordbase.com/docs/integration/ai-assistants/",
+  "limits": "Metadata describes tools, not an authenticated live discovery. Roles, scopes and plan limits apply. Passwords and connection strings are omitted from MCP results. Client confirmation behavior depends on the client.",
+  "tools": [
+    {
+      "name": "get_plan",
+      "title": "Limits and usage",
+      "description": "Read account limits and current usage when checking capacity. No subscription catalogue or checkout.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_workspaces",
+      "title": "List workspaces",
+      "description": "Workspaces you own and workspaces you are a member of.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_workspace",
+      "title": "Create a workspace",
+      "description": "Create a workspace (a project that groups databases).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_databases",
+      "title": "List databases",
+      "description": "Databases of a workspace (creating, active or paused).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Workspace ID (from list_workspaces)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return (default 20)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many to skip (default 0)."
+          }
+        },
+        "required": [
+          "workspace_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_database",
+      "title": "Read a database",
+      "description": "One database: engine, status, size, limits, allowlist.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_database",
+      "title": "Create a database",
+      "description": "Provision a PostgreSQL, Redis or MongoDB database in a workspace. It can take a minute. If the call times out, check list_databases before trying again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Workspace ID (from list_workspaces)."
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "redis",
+              "mongodb"
+            ],
+            "description": "Default postgres."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "workspace_id",
+          "display_name"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "pause_database",
+      "title": "Pause a database",
+      "description": "Pause an active database. It refuses connections until resumed. Not a backup.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "resume_database",
+      "title": "Resume a database",
+      "description": "Resume a paused database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "clone_database",
+      "title": "Clone a database",
+      "description": "Copy a PostgreSQL or MongoDB database into a new database in the same workspace (plan permitting).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "new_display_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "database_id",
+          "new_display_name"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_connection_details",
+      "title": "Connection details",
+      "description": "Read host, port and database name when connecting an application. Credentials and connection strings are omitted; retrieve them in the dashboard.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_database_users",
+      "title": "List database users",
+      "description": "Users of one database and their permissions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_database_user",
+      "title": "Create a database user",
+      "description": "Create a database user for an application. The password is omitted from MCP; retrieve credentials in the dashboard.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "username": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]{2,63}$"
+          },
+          "permissions": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write",
+              "admin"
+            ],
+            "description": "Default read."
+          }
+        },
+        "required": [
+          "database_id",
+          "username"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_backups",
+      "title": "List backups",
+      "description": "Backups of a database, newest first, with status and expiry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return (default 20)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many to skip (default 0)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_backup",
+      "title": "Back up now",
+      "description": "Start a backup. It runs in the background: check list_backups until it is completed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "restore_backup",
+      "title": "Restore a backup",
+      "description": "Restore a completed backup over its database, or into another database of the same engine. This REPLACES the target's data. Confirm with the user first. Follow with get_restore_status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "backup_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "target_database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Default: the backup's own database."
+          }
+        },
+        "required": [
+          "backup_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_restore_status",
+      "title": "Restore status",
+      "description": "Progress of a restore job (pending, running, completed or failed).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "restore_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "restore_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_backup_schedules",
+      "title": "List backup schedules",
+      "description": "Scheduled backups of a database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_backup_schedule",
+      "title": "Schedule backups",
+      "description": "Create a recurring backup (UTC). Weekly needs day_of_week (0 = Monday), monthly needs day_of_month.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "hourly",
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "hour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "minute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 59
+          },
+          "day_of_week": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "day_of_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "retention_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_metrics",
+      "title": "Current metrics",
+      "description": "Live metrics of a database: connections, size, engine statistics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_metrics_history",
+      "title": "Metrics history",
+      "description": "Stored metric samples over the last hours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 168,
+            "description": "Default 24."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_health",
+      "title": "Health check",
+      "description": "Whether the database answers and is healthy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_query_analytics",
+      "title": "Query analytics summary",
+      "description": "PostgreSQL query statistics summary (pg_stat_statements).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_slow_queries",
+      "title": "Slow queries",
+      "description": "PostgreSQL queries whose mean time is above a threshold.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "threshold_ms": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Default 1000."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_active_queries",
+      "title": "Active queries",
+      "description": "PostgreSQL queries running right now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_pooling_status",
+      "title": "Connection pooling",
+      "description": "PostgreSQL connection pool state and statistics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_tables",
+      "title": "List tables",
+      "description": "Tables (PostgreSQL), collections (MongoDB) or keys (Redis) of a database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_table",
+      "title": "Read rows",
+      "description": "Rows of a table or collection, or the value of a Redis key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "table": {
+            "type": "string",
+            "description": "Table, collection or key name."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Default 50."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many to skip (default 0)."
+          }
+        },
+        "required": [
+          "database_id",
+          "table"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_query",
+      "title": "Run a query",
+      "description": "PostgreSQL: SQL text. Redis and MongoDB: a JSON-encoded command (see the LordBase editor docs). A query can CHANGE REAL DATA: show it to the user and get their agreement before any write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 50000
+          }
+        },
+        "required": [
+          "database_id",
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_extensions",
+      "title": "PostgreSQL extensions",
+      "description": "Available, installed and allowed PostgreSQL extensions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "enable_extension",
+      "title": "Enable an extension",
+      "description": "Enable an allowed PostgreSQL extension (see list_extensions).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "extension": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{1,63}$"
+          }
+        },
+        "required": [
+          "database_id",
+          "extension"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_audit_logs",
+      "title": "Audit logs",
+      "description": "Management and editor events of a database, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "database_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Database ID (from list_databases)."
+          },
+          "action": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return (default 20)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many to skip (default 0)."
+          }
+        },
+        "required": [
+          "database_id"
+        ],
+        "additionalProperties": false
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2"
+        }
+      ],
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "description": "API response object. List results are wrapped in data when needed; fields depend on the tool and engine. Errors keep the API error object."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

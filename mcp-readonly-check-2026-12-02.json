@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-02",
+  "scope": "Owner account, read-only MCP checks; resource identifiers and application data omitted; not a benchmark or availability guarantee",
+  "checks": [
+    {
+      "tool": "list_workspaces",
+      "observed": "Accessible workspace returned"
+    },
+    {
+      "tool": "list_databases",
+      "observed": "PostgreSQL, Redis and MongoDB resources returned"
+    },
+    {
+      "tool": "check_health",
+      "observed": {
+        "status": "healthy",
+        "connection": true,
+        "accepting_connections": true
+      }
+    },
+    {
+      "tool": "get_query_analytics",
+      "observed": {
+        "pg_stat_statements_enabled": false
+      },
+      "interpretation": "Collection unavailable on this database; zero counters do not establish absence of traffic."
+    },
+    {
+      "tool": "list_backups",
+      "observed": "Latest returned backup completed and not expired; other returned attempts included failures.",
+      "interpretation": "Backup listing does not demonstrate a successful restore."
+    }
+  ]
+}
