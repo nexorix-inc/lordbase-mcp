@@ -2,6 +2,11 @@
 
 These versions describe this public integration repository, not the hosted server implementation.
 
+## 0.2.0 — 2026-12-15
+
+- Document Data API project management and project-scoped application access.
+- Refresh the public metadata snapshot with 46 management tools and 8 application tools.
+
 ## 0.1.0 — 2026-12-03
 
 - Publish LordBase connection guides for ChatGPT, Claude, VS Code, Cursor and Claude Code.

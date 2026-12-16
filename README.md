@@ -54,9 +54,17 @@ Read-only access can expose application data. Choose the account, workspace and 
 
 To disconnect, revoke the assistant's token in the LordBase dashboard under **Settings**.
 
+## Use the PostgreSQL Data API
+
+Reconnect LordBase with **Manage Data API projects** to request a project, follow provisioning and inspect or wake the API. Basic and Pro support self-service activation for eligible new PostgreSQL projects. Enterprise access is arranged with LordBase. For a developer token, use `read_data_api` to inspect projects and `manage_data_api` to request, retry or wake them, in addition to the workspace and database scopes you need.
+
+To work with application records, choose **Read application data** or **Read and write application data**, select the project and sign in through SyAuth. This authorization uses the published Data API contract and PostgreSQL row-level security. The write option allows changes to published resources after you confirm the operation. Clients configured with a static developer token use the management tools. Application access requires a client that supports the OAuth sign-in.
+
+[Data API guide](https://lordbase.com/docs/api/data-api-pilot/)
+
 ## Tools
 
-The table below lists the **31 tools** in the public metadata snapshot dated 2 December 2026. [mcp-tools.json](mcp-tools.json) contains their complete input schemas, output metadata and annotations. Live authenticated `tools/list` discovery determines the tools available to your connection; this public catalogue is not an unauthenticated execution endpoint.
+[mcp-tools.json](mcp-tools.json) lists 46 management tools and 8 project-scoped application tools, with schemas and annotations. Authenticated `tools/list` discovery shows the tools available for your connection. The table below covers the general database tools.
 
 | Tool | Description | Required token scopes | Operation |
 | --- | --- | --- | --- |
