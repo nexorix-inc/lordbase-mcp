@@ -1,5 +1,7 @@
 # LordBase MCP
 
+[LordBase](https://lordbase.com/) is a full-stack Backend-as-a-Service (BaaS) by Nexorix, combining managed databases, PostgreSQL Data API, SyAuth authentication, File Storage, Realtime and Managed Functions. The MCP connector provides database and Data API management tools. [Explore the backend platform](https://lordbase.com/en/blog/lordbase-full-stack-baas/).
+
 Manage hosted PostgreSQL, Redis and MongoDB from ChatGPT, Claude and compatible IDEs through the LordBase Model Context Protocol (MCP) server. List workspaces and databases, inspect health and metrics, browse data, create backups and perform permitted database operations from your assistant.
 
 Published by [Nexorix](https://github.com/nexorix-inc), the publisher of [LordBase](https://lordbase.com/).
